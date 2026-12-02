@@ -10,12 +10,12 @@ Mezucate project workspace.
 
 ## Contracts
 
-`RewardsFactory` deploys EIP-1167 clones of `Rewards`. Each clone is a sponsor system for one Id20:
+`RewardsFactory.create(id20, gauge, lockEpochs)` deploys a sponsor system clone.
 
-- `deposit` mints a transferable position NFT locked until the next weekly reward epoch
-- After unlock, withdraw principal only; `checkpoint` harvests gauge yield that stays in the clone
+- `lockEpochs` ∈ `[1, 26]` (weekly epochs, max ≈ 6 months)
+- Deposits mint transferable NFTs locked until `currentEpoch + lockEpochs`
+- After unlock, withdraw principal only; gauge yield stays in the clone
 
 ```bash
-git submodule update --init --recursive
 cd contracts && forge test
 ```
