@@ -10,11 +10,12 @@ Mezucate project workspace.
 
 ## Contracts
 
-`RewardsFactory` deploys cheap EIP-1167 clones of `Rewards`. Each clone is a separate sponsor system (own address + principal/yield accounting) for one Id20. Sponsors withdraw principal only; `checkpoint` harvests gauge yield that stays in that clone.
+`RewardsFactory` deploys EIP-1167 clones of `Rewards`. Each clone is a sponsor system for one Id20:
+
+- `deposit` mints a transferable position NFT locked until the next weekly reward epoch
+- After unlock, withdraw principal only; `checkpoint` harvests gauge yield that stays in the clone
 
 ```bash
 git submodule update --init --recursive
-cd contracts
-forge build
-forge test
+cd contracts && forge test
 ```
