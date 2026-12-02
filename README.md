@@ -10,7 +10,7 @@ Mezucate project workspace.
 
 ## Contracts
 
-`contracts/Rewards.sol` holds one Id20 for many sponsors. Sponsors withdraw principal only; gauge yield harvested via `checkpoint` stays in the contract. The vault activates on the Id20 gauge at deployment.
+`RewardsFactory` deploys cheap EIP-1167 clones of `Rewards`. Each clone is a separate sponsor system (own address + principal/yield accounting) for one Id20. Sponsors withdraw principal only; `checkpoint` harvests gauge yield that stays in that clone.
 
 ```bash
 git submodule update --init --recursive
