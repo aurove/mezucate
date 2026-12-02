@@ -10,11 +10,11 @@ Mezucate project workspace.
 
 ## Contracts
 
-`RewardsFactory.create(id20, gauge, lockEpochs)` deploys a sponsor system clone.
+`RewardsFactory` deploys a shared **`PositionRegistry`** (ERC721 `mPOS`) plus Rewards clones:
 
-- `lockEpochs` ∈ `[1, 26]` (weekly epochs, max ≈ 6 months)
-- Deposits mint transferable NFTs locked until `currentEpoch + lockEpochs`
-- After unlock, withdraw principal only; gauge yield stays in the clone
+- All sponsor positions are NFTs on the central registry
+- Each clone has its own Id20, `lockEpochs` (1…26), and yield accounting
+- Positions transfer on the registry; withdraw principal after unlock on the owning system
 
 ```bash
 cd contracts && forge test
