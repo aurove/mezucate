@@ -10,11 +10,11 @@ Mezucate project workspace.
 
 ## Contracts
 
+`contracts/Rewards.sol` holds one Id20 for many sponsors. Sponsors withdraw principal only; gauge yield harvested via `checkpoint` stays in the contract. The vault activates on the Id20 gauge at deployment.
+
 ```bash
 git submodule update --init --recursive
 cd contracts
 forge build
 forge test
 ```
-
-Compiler pins live in `contracts/foundry.toml` (solc 0.8.28, cancun, via_ir).
