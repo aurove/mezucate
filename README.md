@@ -10,11 +10,11 @@ Mezucate project workspace.
 
 ## Contracts
 
-`CampaignFactory` deploys EIP-1167 **`Campaign`** clones:
+`CampaignFactory` deploys a shared **`PositionRegistry`** (mPOS NFTs) and EIP-1167 **`Campaign`** clones:
 
 - Each clone has its own Id20, `maxRecipients`, and yield accounting
-- Sponsors deposit/withdraw anytime; the system creator allocates unallocated yield by bps
-- Recipients claim recorded shares across epochs via `claim(epochs[])`
+- Deposits mint transferable position NFTs; principal lives on the registry (`amountOf` / `vaultOf`)
+- The system creator allocates unallocated yield by absolute amounts; recipients `claim(epochs[])`
 
 ```bash
 cd contracts && forge test
