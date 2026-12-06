@@ -10,11 +10,11 @@ Mezucate project workspace.
 
 ## Contracts
 
-`RewardsFactory` deploys a shared **`PositionRegistry`** (ERC721 `mPOS`) plus Rewards clones:
+`CampaignFactory` deploys EIP-1167 **`Campaign`** clones:
 
-- All sponsor positions are NFTs on the central registry
-- Each clone has its own Id20, `lockEpochs` (1…26), and yield accounting
-- Positions transfer on the registry; withdraw principal after unlock on the owning system
+- Each clone has its own Id20, `maxRecipients`, and yield accounting
+- Sponsors deposit/withdraw anytime; the system creator allocates unallocated yield by bps
+- Recipients claim recorded shares across epochs via `claim(epochs[])`
 
 ```bash
 cd contracts && forge test
