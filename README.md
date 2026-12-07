@@ -12,9 +12,11 @@ Mezucate project workspace.
 
 `CampaignFactory` deploys a shared **`PositionRegistry`** (mPOS NFTs) and EIP-1167 **`Campaign`** clones:
 
-- Each clone has its own Id20, `maxRecipients`, and yield accounting
+- Each clone has its own Id20 and gauge
 - Deposits mint transferable position NFTs; principal lives on the registry (`amountOf` / `vaultOf`)
-- The campaign creator allocates unallocated yield by absolute amounts; recipients `claim(epochs[])`
+- Anyone may call `claimGaugeRewards()` to harvest available gauge rewards into the Campaign
+- The creator assigns all unallocated surplus with `allocateRewards(recipients, amounts)`; `shareOf(recipient)` accumulates across allocations without an epoch key
+- A recipient calls `claim()` to receive and clear their full accumulated balance
 
 ```bash
 cd contracts && forge test
