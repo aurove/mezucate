@@ -1,3 +1,6 @@
 [submodule "contracts"]
 	path = contracts
 	url = https://github.com/aurove/mezucate-contracts.git
+[submodule "dapp"]
+	path = dapp
+	url = https://github.com/aurove/mezucate-dapp.git

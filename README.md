@@ -7,6 +7,17 @@ Mezucate project workspace.
 | Path | Repo | Role |
 | ---- | ---- | ---- |
 | `contracts/` | [`aurove/mezucate-contracts`](https://github.com/aurove/mezucate-contracts) | Foundry smart-contract development |
+| `dapp/` | [`aurove/mezucate-dapp`](https://github.com/aurove/mezucate-dapp) | Next.js landing / app |
+
+## Dapp
+
+Marketing landing (and future app surfaces) live in the `dapp` submodule:
+
+```bash
+cd dapp && pnpm install && pnpm dev
+```
+
+App: [http://127.0.0.1:3002](http://127.0.0.1:3002)
 
 ## Contracts
 
