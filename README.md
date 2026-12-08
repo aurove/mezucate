@@ -14,8 +14,10 @@ Mezucate project workspace.
 Marketing landing (and future app surfaces) live in the `dapp` submodule:
 
 ```bash
-cd dapp && pnpm install && pnpm dev
+cd dapp && pnpm install --ignore-workspace && pnpm dev
 ```
+
+(`--ignore-workspace` avoids the parent aurove pnpm workspace treating this as root `dapp`.)
 
 App: [http://127.0.0.1:3002](http://127.0.0.1:3002)
 
