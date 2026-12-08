@@ -16,7 +16,7 @@ Mezucate project workspace.
 - Deposits mint transferable position NFTs; principal lives on the registry (`amountOf` / `vaultOf`)
 - Anyone may call `claimGaugeRewards()` to harvest available gauge rewards into the Campaign
 - The creator assigns all unallocated surplus with `allocateRewards(recipients, amounts)`; `shareOf(recipient)` accumulates across allocations without an epoch key
-- A recipient calls `claim()` to receive and clear their full accumulated balance
+- Anyone may call permissionless `claim(recipient)` to pay and clear that address’s accumulated balance (Id20 always goes to `recipient`)
 
 ```bash
 cd contracts && forge test
