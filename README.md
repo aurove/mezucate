@@ -6,7 +6,7 @@ Mezucate project workspace.
 
 | Path | Repo | Role |
 | ---- | ---- | ---- |
-| `contracts/` | [`aurove/mezucate-contracts`](https://github.com/aurove/mezucate-contracts) | Foundry smart-contract development |
+| `contracts/` | [`aurove/mezucate-contracts`](https://github.com/aurove/mezucate-contracts) | Foundry tests + Hardhat deploy (Mezo testnet/mainnet) |
 | `dapp/` | [`aurove/mezucate-dapp`](https://github.com/aurove/mezucate-dapp) | Next.js landing / app |
 
 ## Dapp
@@ -32,8 +32,18 @@ App: [http://127.0.0.1:3002](http://127.0.0.1:3002)
 - Anyone may call permissionless `claim(recipient)` to pay and clear that address’s accumulated balance (Id20 always goes to `recipient`)
 
 ```bash
-cd contracts && forge test
+cd contracts && pnpm install --ignore-workspace && forge test
 ```
+
+Hardhat deploy (factory only) and frontend artifacts (`deployments/{testnet,mainnet}/`, `typechain/`, `artifacts/`):
+
+```bash
+cd contracts
+pnpm compile
+pnpm deploy:testnet   # or deploy:mainnet
+```
+
+See [`contracts/README.md`](./contracts/README.md) for env vars and verification.
 
 ### Audit & security
 
