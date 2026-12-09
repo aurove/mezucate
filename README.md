@@ -35,12 +35,18 @@ App: [http://127.0.0.1:3002](http://127.0.0.1:3002)
 cd contracts && pnpm install --ignore-workspace && forge test
 ```
 
-Hardhat deploy (factory only) and frontend artifacts (`deployments/{testnet,mainnet}/`, `typechain/`, `artifacts/`):
+Hardhat deploy (factory only) and frontend artifacts (`contracts/deployments/{testnet,mainnet}/`, `typechain/`, `artifacts/`):
 
 ```bash
-cd contracts
-pnpm compile
-pnpm deploy:testnet   # or deploy:mainnet
+cd contracts && pnpm install --ignore-workspace && pnpm compile
+cd .. && pnpm install --ignore-workspace
+pnpm deploy:testnet:sync   # deploy + regenerate dapp/src/contracts/registry.ts
+```
+
+Contract registry (aurove dapp pattern): `dapp/src/contracts/{registry,types,shared}.ts`. Populate from this root:
+
+```bash
+pnpm sync:dapp-registry testnet --exec
 ```
 
 See [`contracts/README.md`](./contracts/README.md) for env vars and verification.

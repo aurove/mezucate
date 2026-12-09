@@ -1,0 +1,18 @@
+{
+  "name": "@mezucate/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "sync:dapp-registry": "ts-node --transpile-only scripts/sync-dapp-registry.ts",
+    "deploy:testnet:sync": "pnpm --dir contracts deploy:testnet && pnpm sync:dapp-registry testnet --exec",
+    "deploy:mainnet:sync": "pnpm --dir contracts deploy:mainnet && pnpm sync:dapp-registry mainnet --exec"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.16.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
