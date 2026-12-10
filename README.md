@@ -40,8 +40,11 @@ Hardhat deploy (factory only) and frontend artifacts (`contracts/deployments/{te
 ```bash
 cd contracts && pnpm install --ignore-workspace && pnpm compile
 cd .. && pnpm install --ignore-workspace
-pnpm deploy:testnet:sync   # deploy + regenerate dapp/src/contracts/registry.ts
+pnpm deploy:testnet:sync   # factory + registry sync + Growth Campaign (avMEZOm)
+pnpm deploy:growth:testnet # Growth only (fresh campaign + DB register)
 ```
+
+`deploy:*:sync` ends by creating a **Growth special campaign** (avMEZOm Id20) and registering it in `growth_campaigns` with the deployer as on-chain creator. That campaign is hidden from Discover and campaign lists; manage it from `/app/growth`.
 
 Contract registry (aurove dapp pattern): `dapp/src/contracts/{registry,types,shared}.ts`. Populate from this root. The requested network must have deployment artifacts and a `.chainId`; the sync command refuses to substitute another discovered network:
 

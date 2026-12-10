@@ -5,8 +5,10 @@
   "license": "MIT",
   "scripts": {
     "sync:dapp-registry": "ts-node --transpile-only scripts/sync-dapp-registry.ts",
-    "deploy:testnet:sync": "pnpm --dir contracts deploy:testnet && pnpm sync:dapp-registry testnet --exec",
-    "deploy:mainnet:sync": "pnpm --dir contracts deploy:mainnet && pnpm sync:dapp-registry mainnet --exec"
+    "deploy:testnet:sync": "pnpm --dir contracts deploy:testnet && pnpm sync:dapp-registry testnet --exec && pnpm --dir dapp deploy:growth:testnet",
+    "deploy:mainnet:sync": "pnpm --dir contracts deploy:mainnet && pnpm sync:dapp-registry mainnet --exec && pnpm --dir dapp deploy:growth:mainnet",
+    "deploy:growth:testnet": "pnpm --dir dapp deploy:growth:testnet",
+    "deploy:growth:mainnet": "pnpm --dir dapp deploy:growth:mainnet"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
