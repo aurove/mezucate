@@ -5,3 +5,6 @@
 .env.*
 !.env.example
 node_modules/
+
+# Local design assets + Ignition working docs (keep untracked)
+designs/
