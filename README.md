@@ -1,6 +1,8 @@
 # mezucate
 
-Mezucate project workspace.
+Mezucate project workspace — yield-funded community growth on Mezo (Aurove Id20 Earn surplus → creator-selected contributors → optional MUSD cash-out).
+
+Live dApp (Mezo testnet): https://mezucate.vercel.app
 
 ## Layout
 
@@ -8,6 +10,23 @@ Mezucate project workspace.
 | ---- | ---- | ---- |
 | `contracts/` | [`aurove/mezucate-contracts`](https://github.com/aurove/mezucate-contracts) | Foundry tests + Hardhat deploy (Mezo testnet/mainnet) |
 | `dapp/` | [`aurove/mezucate-dapp`](https://github.com/aurove/mezucate-dapp) | Next.js landing / app |
+| `docs/ignition/` | this workspace | [Mezo Ignition Program](https://www.supernormal.foundation/initiative/mezo-ignition-program) evidence |
+
+## Mezo Ignition
+
+Documentation mapped to the official [Ignition eligibility criteria](https://www.supernormal.foundation/initiative/mezo-ignition-program) lives under [`docs/ignition/`](./docs/ignition/README.md):
+
+| Criterion | Doc |
+|-----------|-----|
+| Prototype / technical spec | [Ignition hub overview](./docs/ignition/README.md#product-overview-criterion-01) · [`contracts/README.md`](./contracts/README.md) |
+| 3-month testnet → mainnet roadmap | [`docs/ignition/roadmap.md`](./docs/ignition/roadmap.md) |
+| MUSD medium of exchange + Mezo deploy | [`dapp/docs/musd.md`](./dapp/docs/musd.md) · [testnet addresses](./contracts/README.md#deployed-mezo-testnet) |
+| Novel ecosystem use | [`docs/ignition/application.md`](./docs/ignition/application.md) §1 |
+| Testnet validation evidence | [`docs/ignition/demo-checklist.md`](./docs/ignition/demo-checklist.md) |
+| Submit packet / readiness gates | [`docs/ignition/application.md`](./docs/ignition/application.md) · [`docs/ignition/readiness.md`](./docs/ignition/readiness.md) |
+| Security readiness (x-ray / fizz) | [`contracts/README.md` § Audit](./contracts/README.md#audit--security-readiness) |
+
+Apply: https://form.typeform.com/to/LCp2ZIYq
 
 ## Dapp
 
