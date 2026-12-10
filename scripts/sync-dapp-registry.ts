@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { config as loadEnv } from "dotenv";
-import { JsonRpcProvider } from "ethers";
+import { getAddress, isAddress, JsonRpcProvider } from "ethers";
 
 type DeploymentContract = {
   address?: string;
@@ -142,7 +142,13 @@ function buildNetworksByChainId(currentDeploymentNetwork: string): Record<number
   const networkByChainId: Record<number, string> = {};
   for (const network of preferred) {
     const chainId = readChainId(network);
-    if (!chainId || networkByChainId[chainId]) continue;
+    if (!chainId) continue;
+    const existingNetwork = networkByChainId[chainId];
+    if (existingNetwork && existingNetwork !== network) {
+      throw new Error(
+        `Deployment networks "${existingNetwork}" and "${network}" both declare chain ID ${chainId}; refusing to choose one implicitly.`,
+      );
+    }
     networkByChainId[chainId] = network;
   }
   return networkByChainId;
@@ -177,7 +183,16 @@ function readDeployments(network: string): Map<string, DeploymentContract> {
     ) as DeploymentContract | null;
     if (!parsed) continue;
 
-    const address = normalizeAddress(parsed.address);
+    const rawAddress = normalizeAddress(parsed.address);
+    let address: string | undefined;
+    if (rawAddress) {
+      if (!isAddress(rawAddress)) {
+        throw new Error(
+          `Invalid address in ${path.join(deploymentNetworkDir, entry.name)}: ${rawAddress}`,
+        );
+      }
+      address = getAddress(rawAddress);
+    }
     const abi = Array.isArray(parsed.abi) ? parsed.abi : [];
     const deploymentBlock = normalizeDeploymentBlock(
       parsed.deploymentBlock ?? parsed.receipt?.blockNumber,
@@ -484,15 +499,10 @@ export async function runSyncDappRegistry(networkArg?: string): Promise<NetworkC
   const network = networkArg || process.env.NETWORK || "testnet";
   const currentDeploymentNetwork = network === "hardhat" ? "localhost" : network;
 
-  if (!readChainId(currentDeploymentNetwork) && getDeploymentNetworks().length === 0) {
+  const targetChainId = readChainId(currentDeploymentNetwork);
+  if (!targetChainId) {
     throw new Error(
-      `No mezucate deployments with .chainId found under ${DEPLOYMENTS_DIR}. Deploy first (e.g. pnpm --dir contracts deploy:testnet).`,
-    );
-  }
-
-  if (!readChainId(currentDeploymentNetwork)) {
-    log(
-      `Target network "${currentDeploymentNetwork}" has no .chainId; syncing discovered networks only.`,
+      `No deployment chain ID found for requested network "${currentDeploymentNetwork}" under ${DEPLOYMENTS_DIR}. Refusing to sync another network's contracts. Deploy to the requested network first (e.g. pnpm --dir contracts deploy:${currentDeploymentNetwork}).`,
     );
   }
 

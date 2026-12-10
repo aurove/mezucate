@@ -43,7 +43,7 @@ cd .. && pnpm install --ignore-workspace
 pnpm deploy:testnet:sync   # deploy + regenerate dapp/src/contracts/registry.ts
 ```
 
-Contract registry (aurove dapp pattern): `dapp/src/contracts/{registry,types,shared}.ts`. Populate from this root:
+Contract registry (aurove dapp pattern): `dapp/src/contracts/{registry,types,shared}.ts`. Populate from this root. The requested network must have deployment artifacts and a `.chainId`; the sync command refuses to substitute another discovered network:
 
 ```bash
 pnpm sync:dapp-registry testnet --exec
